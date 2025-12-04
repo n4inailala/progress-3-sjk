@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <title>WebApp → n8n</title>
+</head>
+<body>
+  <h1>Kirim pertanyaan ke n8n</h1>
+
+  <form id="theForm">
+    <input name="message" placeholder="Tulis pertanyaan..." required />
+    <button type="submit">Kirim</button>
+  </form>
+
+  <pre id="output"></pre>
+
+  <script>
+    const WEBHOOK_URL = "http://localhost:5678/webhook-test/webapp-test";
+
+    document.getElementById("theForm").addEventListener("submit", async (e) => {
+      e.preventDefault();
+
+      const msg = e.target.message.value;
+
+      const res = await fetch(WEBHOOK_URL, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ message: msg })
+      });
+
+      const text = await res.text();
+      document.getElementById("output").textContent = text;
+    });
+  </script>
+</body>
+</html>
